@@ -12,6 +12,9 @@ import Canal from "./pages/Canal";
 import Configuracoes from "./pages/Configuracoes";
 import Busca from "./pages/Busca";
 import Notificacoes from "./pages/Notificacoes";
+import Analytics from "./pages/Analytics";
+import Comunidades from "./pages/Comunidades";
+import Reels from "./pages/Reels";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -32,6 +35,9 @@ const App = () => (
             <Route path="/configuracoes" element={<Configuracoes />} />
             <Route path="/busca" element={<Busca />} />
             <Route path="/notificacoes" element={<Notificacoes />} />
+            <Route path="/analytics" element={<Analytics />} />
+            <Route path="/comunidades" element={<Comunidades />} />
+            <Route path="/reels" element={<Reels />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

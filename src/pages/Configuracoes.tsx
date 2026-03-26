@@ -1,7 +1,8 @@
 import MainLayout from "@/components/fox/MainLayout";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { User, Bell, Shield, Lock, Globe, ChevronRight, Moon, Sun, Volume2, Eye, Key, Smartphone, Trash2 } from "lucide-react";
+import { User, Bell, Shield, Lock, Globe, ChevronRight, Moon, Sun, Volume2, Eye, Key, Smartphone, Trash2, BarChart3 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { useTheme } from "@/contexts/ThemeContext";
 
 const sections = [
@@ -10,6 +11,7 @@ const sections = [
   { id: "privacidade", label: "Privacidade", icon: Eye },
   { id: "seguranca", label: "Segurança", icon: Shield },
   { id: "idioma", label: "Idioma", icon: Globe },
+  { id: "analytics", label: "Analytics", icon: BarChart3 },
 ];
 
 const Toggle = ({ value, onChange }: { value: boolean; onChange: () => void }) => (
@@ -20,6 +22,7 @@ const Toggle = ({ value, onChange }: { value: boolean; onChange: () => void }) =
 
 const Configuracoes = () => {
   const [activeSection, setActiveSection] = useState("conta");
+  const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
   const [settings, setSettings] = useState({
     pushNotif: true, emailNotif: false, soundNotif: true,
@@ -115,6 +118,19 @@ const Configuracoes = () => {
                 {lang.label}
               </button>
             ))}
+          </div>
+        );
+      case "analytics":
+        return (
+          <div className="space-y-3">
+            <div className="glass rounded-2xl p-4 text-center">
+              <BarChart3 size={32} className="mx-auto text-primary mb-2" />
+              <h3 className="font-semibold text-sm mb-1">Painel de Analytics</h3>
+              <p className="text-[10px] text-muted-foreground mb-3">Acompanhe o crescimento do seu perfil, engajamento e ganhos com presentes.</p>
+              <button onClick={() => navigate("/analytics")} className="px-5 py-2 rounded-xl aurora-gradient text-primary-foreground text-xs font-semibold">
+                Abrir Analytics
+              </button>
+            </div>
           </div>
         );
       default: return null;
