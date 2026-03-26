@@ -1,11 +1,13 @@
-import { Home, Compass, Tv, MessageCircle, User, Settings, Bell, Search, Radio, BarChart3 } from "lucide-react";
+import { Home, Compass, Tv, MessageCircle, User, Settings, Bell, Search, Users, Film } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 
 const navItems = [
   { icon: Home, path: "/", label: "Momentos" },
   { icon: Compass, path: "/explorar", label: "Explorar" },
+  { icon: Film, path: "/reels", label: "Reels" },
   { icon: Tv, path: "/canal", label: "Canal" },
+  { icon: Users, path: "/comunidades", label: "Comunidades" },
   { icon: MessageCircle, path: "/gaia", label: "Gaia" },
   { icon: Bell, path: "/notificacoes", label: "Notificações" },
   { icon: Search, path: "/busca", label: "Busca" },
